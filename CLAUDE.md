@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the Lean AIbasekit - a structured framework for rapidly developing software projects using AI assistance. The repository contains custom Claude Code commands that create a systematic workflow from idea to implementation.
+This is the Onboarding Call Processor - a web-based system that automates the processing of Aircall recordings for merchant onboarding. The system transcribes calls, extracts key information, and presents it in a dashboard for the onboarding team.
 
 ## Custom Commands Workflow
 
@@ -43,19 +43,51 @@ This project uses a three-stage development workflow:
   - Files created/modified
   - Completion timestamp
 
+## Current Project Details
+
+### What We're Building
+- **Purpose**: Automate onboarding call documentation 
+- **Input**: Aircall recording links (manual paste initially)
+- **Processing**: 
+  1. Fetch call metadata and recording from Aircall API
+  2. Transcribe audio using Google Speech-to-Text
+  3. Extract key fields (business email, delivery date, installation date)
+- **Output**: Dashboard showing transcript and extracted information
+
+### Tech Stack
+- **Frontend**: HTML/CSS/Vanilla JavaScript
+- **Backend**: Node.js + Express
+- **APIs**: Aircall API (for recordings), Google Speech-to-Text (for transcription)
+- **Storage**: JSON files (local filesystem for POC)
+- **Deployment**: Local (localhost:3000)
+
+### Implementation Status
+- ⬜ Batch 1: Foundation setup (server, UI, dependencies)
+- ⬜ Batch 2: Core services (Aircall API, transcription, storage)
+- ⬜ Batch 3: Integration (field extraction, API endpoints, frontend)
+
 ## Project Structure
 
 ```
-lean_AIbasekit/
+onboarding1/
 ├── .claude/
-│   └── commands/
-│       ├── start.md           # Idea gathering command
-│       ├── prp-generator.md   # PRP creation command
-│       └── implementation.md  # Implementation plan command
-└── docs/                      # Generated documentation
-    ├── idea-summary.md       # Project idea summary
-    ├── prp.md               # Project Requirements Plan
-    └── implementation-plan.md # Micro-task implementation plan
+│   └── commands/              # Custom commands for workflow
+├── docs/                      # Project documentation
+│   ├── idea-summary.md       # Project requirements summary
+│   ├── prp.md               # Technical requirements (PRP)
+│   └── implementation-plan.md # Detailed task breakdown
+├── public/
+│   └── index.html            # Frontend interface
+├── services/
+│   ├── aircall.js           # Aircall API integration
+│   ├── transcribe.js        # Google Speech-to-Text
+│   ├── extractor.js         # Field extraction logic
+│   └── storage.js           # JSON file operations
+├── data/
+│   └── calls.json           # Processed calls storage
+├── server.js                # Express server
+├── package.json             # Dependencies
+└── .env                     # API credentials (not in git)
 ```
 
 ## Key Implementation Guidelines
@@ -89,3 +121,23 @@ When implementing a project:
 - No automated testing in initial implementation
 - Each batch should be completed in a single conversation session
 - If context window becomes an issue, start a fresh conversation using the provided templates
+
+## API Requirements
+
+### Aircall API
+- **Credentials needed**: API ID and API Token (from Aircall dashboard)
+- **Base URL**: `https://api.aircall.io/v1`
+- **Authentication**: Basic Auth
+- **Key endpoint**: `GET /v1/calls/:id` (returns call details with recording URL)
+- **Note**: Recording URLs expire after 1 hour
+
+### Google Speech-to-Text
+- **Credentials needed**: Google Cloud service account JSON
+- **Languages**: English, Bahasa Malaysia, Chinese (multi-language support)
+- **Audio format**: Must handle various formats from Aircall
+
+## Next Steps
+1. Set up API credentials in `.env` file
+2. Start with Batch 1 tasks from `docs/implementation-plan.md`
+3. Test each component manually before proceeding
+4. Update implementation plan after each batch completion
